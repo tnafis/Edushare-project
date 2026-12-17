@@ -1,0 +1,158 @@
+s<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="EduShare — Learn, Help & Earn with fellow students.">
+  <title>EduShare | Learn, Help & Earn</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="app-body">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" data-page="dashboard">
+        <span class="brand-mark"><i data-lucide="graduation-cap"></i></span>
+        <span>Edu<span>Share</span><small>LEARN • HELP • EARN</small></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-page="dashboard"><i data-lucide="layout-dashboard"></i>Dashboard</button>
+        <button class="nav-link" data-page="notes"><i data-lucide="notebook-pen"></i>Notes Library</button>
+        <button class="nav-link" data-page="peer"><i data-lucide="users"></i>Peer Learning</button>
+        <button class="nav-link" data-page="questions"><i data-lucide="messages-square"></i>Ask & Answer</button>
+        <button class="nav-link" data-page="help"><i data-lucide="hand-helping"></i>Request Help</button>
+        <button class="nav-link" data-page="partners"><i data-lucide="user-round-search"></i>Study Partners</button>
+        <button class="nav-link" data-page="chat"><i data-lucide="message-circle"></i>Messages <span class="nav-count">2</span></button>
+        <div class="workspace-label nav-gap">YOUR JOURNEY</div>
+        <button class="nav-link" data-page="progress"><i data-lucide="chart-no-axes-combined"></i>My Progress</button>
+        <button class="nav-link" data-page="rewards"><i data-lucide="trophy"></i>Rewards & Badges</button>
+        <button class="nav-link" data-page="leaderboard"><i data-lucide="medal"></i>Leaderboard</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-tip"><span class="tip-icon"><i data-lucide="lightbulb"></i></span><strong>Knowledge grows when shared.</strong><p>Help a classmate today and make learning better for everyone.</p></div>
+        <button class="profile-mini" data-page="profile">
+          <span class="avatar avatar-purple">AA</span><span><b id="sideName">Abrar As-Ad</b><small>Student account</small></span><i data-lucide="chevron-right"></i>
+        </button>
+        <button class="logout-btn" id="logoutBtn"><i data-lucide="log-out"></i> Sign out</button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="icon-btn mobile-menu" id="menuBtn" aria-label="Open menu"><i data-lucide="menu"></i></button>
+        <div class="breadcrumb"><span>Workspace</span><i data-lucide="chevron-right"></i><b id="pageCrumb">Dashboard</b></div>
+        <div class="top-actions">
+          <label class="global-search"><i data-lucide="search"></i><input id="globalSearch" placeholder="Search anything..." aria-label="Search"></label>
+          <button class="icon-btn notification-btn" aria-label="Notifications" data-page="chat"><i data-lucide="bell"></i><span></span></button>
+          <button class="top-user" data-page="profile"><span class="avatar avatar-purple">AA</span><span><b id="topName">Abrar As-Ad</b><small>Student</small></span><i data-lucide="chevron-down"></i></button>
+        </div>
+      </header>
+
+      <div class="content-wrap">
+        <section class="page-section active" id="page-dashboard">
+          <div class="welcome-row">
+            <div><div class="eyebrow">MONDAY, YOUR LEARNING SPACE</div><h1>Good to see you, <span id="welcomeName">Abrar</span> <span class="wave">✦</span></h1><p class="muted">A little progress each day adds up to big results. What will you learn today?</p></div>
+            <button class="btn btn-primary" data-action="open-session"><i data-lucide="plus"></i> Create learning session</button>
+          </div>
+          <div class="hero-banner">
+            <div class="hero-copy"><span class="hero-tag"><i data-lucide="sparkles"></i> YOUR CAMPUS, CONNECTED</span><h2>Learn together.<br><em>Grow together.</em></h2><p>Share what you know, discover what you don't, and earn recognition for helping your community.</p><button class="btn btn-light" data-page="peer">Explore peer learning <i data-lucide="arrow-up-right"></i></button></div>
+            <div class="hero-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-book"><i data-lucide="book-open-check"></i></div><div class="float-card float-top"><i data-lucide="users"></i><span><b id="registeredStudentsHero">0</b><small>registered students</small></span></div><div class="float-card float-bottom"><i data-lucide="award"></i><span><b id="helpfulMomentsHero">0</b><small>notes, answers & sessions</small></span></div><div class="spark spark-a">✦</div><div class="spark spark-b">✧</div></div>
+          </div>
+          <div class="stats-grid">
+            <article class="stat-card"><div class="stat-top"><span class="stat-icon violet"><i data-lucide="book-open"></i></span><span class="trend">Live</span></div><strong id="notesSharedStat">0</strong><span>Notes shared</span><small>Shared by registered students</small></article>
+            <article class="stat-card"><div class="stat-top"><span class="stat-icon blue"><i data-lucide="users"></i></span><span class="trend">Live</span></div><strong id="sessionsStat">0</strong><span>Learning sessions</span><small>Created by registered students</small></article>
+            <article class="stat-card"><div class="stat-top"><span class="stat-icon amber"><i data-lucide="star"></i></span><span class="trend">Live</span></div><strong id="pointsStat">0</strong><span>Reward points</span><small>Keep contributing</small></article>
+            <article class="stat-card"><div class="stat-top"><span class="stat-icon green"><i data-lucide="flame"></i></span><span class="trend">Active</span></div><strong id="streakStat">0 days</strong><span>Learning streak</span><small>Start learning today</small></article>
+          </div>
+          <div class="section-heading"><div><h2>Made for your learning</h2><p class="muted">Pick up where you left off or try something new.</p></div><button class="text-btn" data-page="progress">View progress <i data-lucide="arrow-right"></i></button></div>
+          <div class="feature-grid">
+            <article class="feature-card feature-violet" data-page="notes"><div class="feature-icon"><i data-lucide="notebook-tabs"></i></div><span class="feature-kicker">SHARE KNOWLEDGE</span><h3>Notes Library</h3><p>Find clear notes and share your study materials with classmates.</p><span class="feature-link">Explore notes <i data-lucide="arrow-up-right"></i></span></article>
+            <article class="feature-card feature-blue" data-page="peer"><div class="feature-icon"><i data-lucide="presentation"></i></div><span class="feature-kicker">LEARN TOGETHER</span><h3>Peer Learning</h3><p>Teach a topic you know or join a session to learn from a peer.</p><span class="feature-link">Find a session <i data-lucide="arrow-up-right"></i></span></article>
+            <article class="feature-card feature-orange" data-page="questions"><div class="feature-icon"><i data-lucide="messages-square"></i></div><span class="feature-kicker">ASK THE COMMUNITY</span><h3>Ask & Answer</h3><p>Get help with tricky topics and share the answers you know.</p><span class="feature-link">Visit Q&A <i data-lucide="arrow-up-right"></i></span></article>
+          </div>
+          <div class="dashboard-columns">
+            <div class="panel"><div class="panel-heading"><div><h3>Upcoming sessions</h3><p>Learn something new this week</p></div><button class="text-btn" data-page="peer">See all</button></div><div id="upcomingList" class="session-list"></div></div>
+            <div class="panel"><div class="panel-heading"><div><h3>Your weekly goal</h3><p>Small steps, steady growth</p></div><span class="goal-pill">This week</span></div><div class="goal-progress"><div class="goal-ring"><strong>70%</strong><small>complete</small></div><div><b>You're doing great!</b><p class="muted">You've completed 7 of your 10 weekly learning hours.</p></div></div><div class="progress-line"><span style="width:70%"></span></div><div class="goal-foot"><span>7 hours completed</span><b>10 hour goal</b></div></div>
+          </div>
+        </section>
+
+        <section class="page-section" id="page-notes">
+          <div class="page-title-row"><div><div class="eyebrow">SHARE KNOWLEDGE</div><h1>Notes Library</h1><p class="muted">Discover useful study materials shared by students.</p></div><button class="btn btn-primary" data-action="upload-note"><i data-lucide="upload"></i> Share a note</button></div>
+          <div class="toolbar"><label class="search-field"><i data-lucide="search"></i><input id="noteSearch" placeholder="Search notes, subjects or authors..."></label><select id="noteFilter"><option value="All">All subjects</option><option>Programming</option><option>Mathematics</option><option>Database</option><option>Computer Science</option></select></div>
+          <div class="resource-grid" id="notesGrid"></div>
+        </section>
+
+        <section class="page-section" id="page-peer">
+          <div class="page-title-row"><div><div class="eyebrow">LEARN FROM EACH OTHER</div><h1>Peer Learning</h1><p class="muted">Every student can be both a learner and a teacher.</p></div><button class="btn btn-primary" data-action="open-session"><i data-lucide="plus"></i> Create session</button></div>
+          <div class="peer-callout"><div class="callout-icon"><i data-lucide="users-round"></i></div><div><b>Share what you know. Learn what you don't.</b><p>Host a session on a topic you understand, or join a session led by another student.</p></div></div>
+          <div class="toolbar"><label class="search-field"><i data-lucide="search"></i><input id="sessionSearch" placeholder="Search topic or subject..."></label><select id="sessionFilter"><option>All subjects</option><option>Programming</option><option>Mathematics</option><option>Database</option></select></div>
+          <div class="session-grid" id="sessionGrid"></div>
+        </section>
+
+        <section class="page-section" id="page-questions">
+          <div class="page-title-row"><div><div class="eyebrow">COMMUNITY KNOWLEDGE</div><h1>Ask & Answer</h1><p class="muted">No question is too small. Learn by asking and explaining.</p></div><button class="btn btn-primary" data-action="ask-question"><i data-lucide="plus"></i> Ask a question</button></div>
+          <div class="toolbar"><label class="search-field"><i data-lucide="search"></i><input id="questionSearch" placeholder="Search questions..."></label><select id="questionFilter"><option>All questions</option><option>Unanswered</option><option>Answered</option></select></div>
+          <div class="question-list" id="questionList"></div>
+        </section>
+
+        <section class="page-section" id="page-help">
+          <div class="page-title-row"><div><div class="eyebrow">YOU DON'T HAVE TO STUDY ALONE</div><h1>Request Help</h1><p class="muted">Ask the community for support with a topic or assignment.</p></div><button class="btn btn-primary" data-action="request-help"><i data-lucide="plus"></i> Create request</button></div>
+          <div class="empty-state"><div class="empty-illustration"><i data-lucide="hand-heart"></i></div><h3>Learning is better together</h3><p>Post what you're struggling with and connect with students who can help. Your request is shared with registered students.</p><button class="btn btn-primary" data-action="request-help">Request help</button></div>
+        </section>
+
+        <section class="page-section" id="page-partners">
+          <div class="page-title-row"><div><div class="eyebrow">FIND YOUR STUDY CIRCLE</div><h1>Study Partners</h1><p class="muted">Connect with students who share your learning goals.</p></div></div>
+          <div class="toolbar"><label class="search-field"><i data-lucide="search"></i><input id="partnerSearch" placeholder="Search by name or subject..."></label><select><option>All interests</option><option>Programming</option><option>Mathematics</option></select></div>
+          <div class="partner-grid" id="partnerGrid"></div>
+        </section>
+
+        <section class="page-section" id="page-chat">
+          <div class="page-title-row"><div><div class="eyebrow">STAY CONNECTED</div><h1>Messages</h1><p class="muted">Chat with your accepted study partners.</p></div></div>
+          <div class="chat-layout panel"><div class="chat-sidebar"><div class="chat-side-head"><b>Conversations</b><span class="online-dot">2 online</span></div><div id="conversationList"></div></div><div class="chat-main"><div class="chat-empty"><div class="empty-illustration"><i data-lucide="message-circle"></i></div><h3>Select a conversation</h3><p>Choose a study partner to view your conversation.</p><small>Private messaging is available to accepted study partners.</small></div></div></div>
+        </section>
+
+        <section class="page-section" id="page-progress">
+          <div class="page-title-row"><div><div class="eyebrow">YOUR LEARNING JOURNEY</div><h1>My Progress</h1><p class="muted">Track your goals and celebrate every step forward.</p></div><button class="btn btn-primary" data-action="add-goal"><i data-lucide="plus"></i> Add a goal</button></div>
+          <div class="stats-grid compact-stats"><article class="stat-card"><span class="stat-icon violet"><i data-lucide="target"></i></span><strong>4</strong><span>Active goals</span></article><article class="stat-card"><span class="stat-icon blue"><i data-lucide="clock"></i></span><strong>7.5h</strong><span>Study time this week</span></article><article class="stat-card"><span class="stat-icon green"><i data-lucide="check-circle"></i></span><strong>18</strong><span>Topics completed</span></article><article class="stat-card"><span class="stat-icon amber"><i data-lucide="trending-up"></i></span><strong>82%</strong><span>Overall progress</span></article></div>
+          <div class="panel"><div class="panel-heading"><div><h3>Learning goals</h3><p>Keep moving forward, one topic at a time.</p></div></div><div class="goal-list"><div class="goal-item"><div class="goal-item-icon violet"><i data-lucide="code-2"></i></div><div class="goal-item-content"><b>Master JavaScript fundamentals</b><small>Programming • 8 of 10 topics</small><div class="progress-line"><span style="width:80%"></span></div></div><strong>80%</strong></div><div class="goal-item"><div class="goal-item-icon blue"><i data-lucide="database"></i></div><div class="goal-item-content"><b>Practice SQL queries</b><small>Database • 6 of 10 topics</small><div class="progress-line"><span style="width:60%"></span></div></div><strong>60%</strong></div><div class="goal-item"><div class="goal-item-icon orange"><i data-lucide="calculator"></i></div><div class="goal-item-content"><b>Revise Discrete Mathematics</b><small>Mathematics • 9 of 12 topics</small><div class="progress-line"><span style="width:75%"></span></div></div><strong>75%</strong></div></div></div>
+        </section>
+
+        <section class="page-section" id="page-rewards">
+          <div class="page-title-row"><div><div class="eyebrow">CELEBRATE YOUR CONTRIBUTIONS</div><h1>Rewards & Badges</h1><p class="muted">Your helpful actions make the learning community stronger.</p></div></div>
+          <div class="points-banner"><div><span class="hero-tag">YOUR CONTRIBUTION SCORE</span><h2><span id="rewardPoints">0</span> <small>points</small></h2><p>Keep sharing notes, answering questions and teaching peers.</p></div><div class="points-medal"><i data-lucide="award"></i></div></div>
+          <div class="section-heading"><div><h2>Your badges</h2><p class="muted">Recognition for the ways you help others.</p></div></div>
+          <div class="badge-grid"><article class="badge-card"><span class="badge-art badge-gold"><i data-lucide="book-open"></i></span><b>Knowledge Sharer</b><small id="notesBadgeProgress">0 / 5 notes shared</small><span class="locked-label">In progress</span></article><article class="badge-card"><span class="badge-art badge-blue"><i data-lucide="message-circle"></i></span><b>Helpful Voice</b><small id="answersBadgeProgress">0 / 10 answers</small><span class="locked-label">In progress</span></article><article class="badge-card locked"><span class="badge-art badge-purple"><i data-lucide="presentation"></i></span><b>Peer Mentor</b><small>Host 5 learning sessions</small><span class="locked-label" id="sessionsBadgeProgress">0 / 5 sessions</span></article><article class="badge-card locked"><span class="badge-art badge-green"><i data-lucide="flame"></i></span><b>Consistency Star</b><small>Maintain a 14-day streak</small><span class="locked-label" id="streakBadgeProgress">0 / 14 days</span></article></div>
+          <p class="notice-line"><i data-lucide="shield-check"></i> Reward points are granted only after administrator verification.</p>
+        </section>
+
+        <section class="page-section" id="page-leaderboard">
+          <div class="page-title-row"><div><div class="eyebrow">INSPIRE EACH OTHER</div><h1>Leaderboard</h1><p class="muted">Celebrating students who make learning better for everyone.</p></div><span class="goal-pill">This month</span></div>
+          <div class="panel leaderboard-panel"><div class="leader-head"><span>RANK</span><span>STUDENT</span><span>CONTRIBUTIONS</span><span>POINTS</span></div><div id="leaderRows"></div></div>
+        </section>
+
+        <section class="page-section" id="page-profile">
+          <div class="page-title-row"><div><div class="eyebrow">YOUR SPACE</div><h1>My Profile</h1><p class="muted">Manage your student information and learning interests.</p></div><button class="btn btn-primary" data-action="edit-profile"><i data-lucide="pencil"></i> Edit profile</button></div>
+          <div class="profile-cover"><div class="profile-large avatar-purple" id="profileAvatar">ST</div><div><h2 id="profileName">Student Name</h2><p id="profileRole">Student</p><span class="profile-university"><i data-lucide="graduation-cap"></i> <span id="profileUniversity">University not added</span></span></div></div>
+          <div class="panel profile-details"><h3>About me</h3><p class="muted" id="profileBio">Tell fellow students about yourself.</p><div class="detail-grid"><div><small>EMAIL</small><b id="profileEmail"></b></div><div><small>DEPARTMENT</small><b id="profileDepartment">Not added</b></div><div><small>STUDY YEAR</small><b id="profileYear">Not added</b></div><div><small>SKILLS / EXPERTISE</small><b id="profileSkills">No skills added</b></div></div></div>
+          <div class="danger-zone"><div><b>Delete account</b><small>Remove your demo account and profile from this browser.</small></div><button class="btn btn-danger" id="deleteAccountBtn">Delete account</button></div>
+        </section>
+      </div>
+      <footer class="app-footer"><span>© 2026 EduShare</span><span>Made for students, powered by sharing <b>✦</b></span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head"><div><span class="eyebrow">EDUSHARE COMMUNITY</span><h2 id="modalTitle">Create new item</h2></div><button class="icon-btn" id="closeModal" aria-label="Close"><i data-lucide="x"></i></button></div>
+      <form id="modalForm"><div id="modalFields"></div><div class="modal-actions"><button type="button" class="btn btn-outline" id="cancelModal">Cancel</button><button type="submit" class="btn btn-primary" id="modalSubmit">Submit</button></div></form>
+    </div>
+  </div>
+  <div class="toast" id="toast"><i data-lucide="check-circle"></i><span>Done</span></div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
